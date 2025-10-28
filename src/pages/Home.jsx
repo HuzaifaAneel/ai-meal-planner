@@ -1,10 +1,19 @@
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Camera, Upload, ChefHat, Lightbulb, Clock, Leaf } from "lucide-react"
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Camera, Upload, ChefHat, Lightbulb, Clock, Leaf } from "lucide-react";
+import { useNavigate } from "react-router-dom"
 
 function Home() {
-  const handleScanClick = () => {
-    alert("Camera/Upload feature coming soon!")
+  const navigate = useNavigate();
+
+  const handleUploadClick = () => {
+    navigate('/upload')
   }
 
   return (
@@ -16,25 +25,25 @@ function Home() {
             AI Meal Planner 🍽️
           </h1>
           <p className="text-xl text-gray-600 mb-8">
-            Reduce food waste and simplify meal planning by scanning your fridge contents 
-            and getting personalized AI-powered recipe recommendations
+            Reduce food waste and simplify meal planning by scanning your fridge
+            contents and getting personalized AI-powered recipe recommendations
           </p>
-          
+
           {/* Main CTA Buttons */}
           <div className="flex gap-4 justify-center flex-wrap">
-            <Button 
-              size="lg" 
+            <Button
+              size="lg"
               className="text-lg px-8 py-6"
-              onClick={handleScanClick}
+              onClick={handleUploadClick}
             >
               <Camera className="mr-2 h-5 w-5" />
               Scan Your Fridge
             </Button>
-            <Button 
-              size="lg" 
-              variant="outline" 
+            <Button
+              size="lg"
+              variant="outline"
               className="text-lg px-8 py-6"
-              onClick={handleScanClick}
+              onClick={handleUploadClick}
             >
               <Upload className="mr-2 h-5 w-5" />
               Upload Photos
@@ -51,7 +60,8 @@ function Home() {
             </CardHeader>
             <CardContent>
               <CardDescription>
-                Use your camera or upload photos to automatically identify ingredients in your fridge
+                Use your camera or upload photos to automatically identify
+                ingredients in your fridge
               </CardDescription>
             </CardContent>
           </Card>
@@ -63,7 +73,8 @@ function Home() {
             </CardHeader>
             <CardContent>
               <CardDescription>
-                Get personalized recipe suggestions based on what you already have at home
+                Get personalized recipe suggestions based on what you already
+                have at home
               </CardDescription>
             </CardContent>
           </Card>
@@ -75,7 +86,8 @@ function Home() {
             </CardHeader>
             <CardContent>
               <CardDescription>
-                Never waste food again with automatic expiration date tracking and reminders
+                Never waste food again with automatic expiration date tracking
+                and reminders
               </CardDescription>
             </CardContent>
           </Card>
@@ -87,7 +99,8 @@ function Home() {
             </CardHeader>
             <CardContent>
               <CardDescription>
-                Save money and help the environment by using ingredients before they expire
+                Save money and help the environment by using ingredients before
+                they expire
               </CardDescription>
             </CardContent>
           </Card>
@@ -137,7 +150,7 @@ function Home() {
         </div>
       </footer>
     </div>
-  )
+  );
 }
 
-export default Home
+export default Home;
